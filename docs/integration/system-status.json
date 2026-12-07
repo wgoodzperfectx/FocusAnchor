@@ -6,8 +6,10 @@
   "modeling": "research-only DecisionEngine; loopback abstain adapters",
   "knowledge": "archive hash and 37 entry hashes verified; existing local-demo scope only",
   "live": "historical captures preserved; no new paid call",
-  "release": "SAFETY_REVIEW_IN_PROGRESS",
+  "release": "PUBLISHED_DRAFT_PR",
   "tests": "327/327 PASS",
   "demo": "Scenario A confirmed smoke PASS",
-  "media": "52 hashes owner-confirmed for public distribution 2026-12-07"
+  "media": "52 hashes owner-confirmed for public distribution 2026-12-07",
+  "branch": "codex/release-candidate-20261207",
+  "pr": "https://github.com/wgoodzperfectx/FocusAnchor/pull/2"
 }
