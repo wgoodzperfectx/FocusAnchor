@@ -1,0 +1,50 @@
+{
+  "evidence": "LOCAL/RULE",
+  "realRequests": 0,
+  "persistentWrites": 0,
+  "kind": "STEP",
+  "steps": [
+    "打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。"
+  ],
+  "outcome": {
+    "schemaVersion": "2.1.0",
+    "sourceEventId": "887ced36-5da5-4b2b-ab2b-da462034a568",
+    "correlationId": "887ced36-5da5-4b2b-ab2b-da462034a568",
+    "providerId": "demo-v1-rule",
+    "providerVersion": "1.0",
+    "resultType": "STEP",
+    "plan": {
+      "schemaVersion": "2.1.0",
+      "planId": "44b070f6-0710-4e7f-83f9-f488be843c05",
+      "planRevision": 1,
+      "title": "整理数据库实验报告",
+      "userGoal": "我想开始整理数据库实验报告。",
+      "steps": [
+        {
+          "stepId": "09106b6b-39c1-4716-a53d-492e3b7135c6",
+          "order": 0,
+          "text": "打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。",
+          "status": "proposed",
+          "estimatedStartMinutes": 2
+        }
+      ],
+      "firstStepId": "09106b6b-39c1-4716-a53d-492e3b7135c6",
+      "sourceEventId": "887ced36-5da5-4b2b-ab2b-da462034a568",
+      "plannerProvider": "demo-v1-rule",
+      "plannerVersion": "1.0"
+    }
+  },
+  "raw": "{\"resultType\":\"STEP\",\"sourceEventId\":\"887ced36-5da5-4b2b-ab2b-da462034a568\",\"correlationId\":\"887ced36-5da5-4b2b-ab2b-da462034a568\",\"title\":\"整理数据库实验报告\",\"userGoal\":\"我想开始整理数据库实验报告。\",\"steps\":[\"打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。\"],\"question\":\"\",\"errorCode\":\"\"}",
+  "workflowStatus": "AWAITING_CONFIRMATION",
+  "beforeConfirmation": {
+    "tasks": 0,
+    "actions": 0,
+    "outbox": 0
+  },
+  "afterConfirmation": {
+    "tasks": 0,
+    "actions": 0,
+    "outbox": 0
+  },
+  "simulatedDeviceCalls": 0
+}

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-07",
+  "results": [
+    {
+      "args": [
+        "A"
+      ],
+      "kind": "STEP",
+      "toolCalls": 0,
+      "outcome": "STEP",
+      "beforeActions": 0,
+      "afterActions": 0,
+      "card": false
+    },
+    {
+      "args": [
+        "A",
+        "--confirm-step"
+      ],
+      "kind": "STEP",
+      "toolCalls": 0,
+      "outcome": "STEP",
+      "beforeActions": 0,
+      "afterActions": 1,
+      "card": true
+    },
+    {
+      "args": [
+        "B"
+      ],
+      "kind": "TOOL_CONFIRMATION",
+      "toolCalls": 0,
+      "outcome": null,
+      "beforeActions": 0,
+      "afterActions": 0,
+      "card": false
+    },
+    {
+      "args": [
+        "B",
+        "--permit-tool"
+      ],
+      "kind": "READ_AUTHORIZED_SOURCE",
+      "toolCalls": 1,
+      "outcome": "STEP",
+      "beforeActions": 0,
+      "afterActions": 0,
+      "card": false
+    },
+    {
+      "args": [
+        "B",
+        "--permit-tool",
+        "--confirm-step"
+      ],
+      "kind": "READ_AUTHORIZED_SOURCE",
+      "toolCalls": 1,
+      "outcome": "STEP",
+      "beforeActions": 0,
+      "afterActions": 1,
+      "card": true
+    },
+    {
+      "args": [
+        "C"
+      ],
+      "kind": "SUPPORT_ONLY",
+      "toolCalls": 0,
+      "outcome": null,
+      "beforeActions": 0,
+      "afterActions": 0,
+      "card": false
+    }
+  ]
+}
