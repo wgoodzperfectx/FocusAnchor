@@ -1,0 +1,9 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/FocusPage",
+    "pages/SettingsPage",
+    "pages/GuidePage",
+    "pages/MockWatchPage"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "evidenceLevel": "E2_PLATFORM_PREVIEW",
+  "region": "cn-southwest-2",
+  "workflowName": "FA_TaskPlanner_v0_1",
+  "workflowId": "1542f0de-f841-46a0-875d-cfd2d34d2263",
+  "workflowStatus": "In development",
+  "model": "GLM 5.2-ArkTS-SPARK",
+  "input": {
+    "schemaVersion": "2.1.0",
+    "channel": "USER_REQUEST",
+    "sourceEventId": "synthetic-event-001",
+    "correlationId": "synthetic-corr-001",
+    "userGoal": "整理一份三页课堂汇报提纲"
+  },
+  "trials": [
+    {
+      "startedAtLocal": "2026-11-16 21:30:49",
+      "endedAtLocal": "2026-11-16 21:31:15",
+      "durationSeconds": 26.42,
+      "nodeStatus": ["Start:Success", "Foundation Model:Success", "End:Success"],
+      "outputContractStatus": "FAIL",
+      "reason": "End responseContent used single quotes for object interpolation and was not strict JSON"
+    },
+    {
+      "startedAtLocal": "2026-11-16 21:35:09",
+      "endedAtLocal": "2026-11-16 21:35:34",
+      "durationSeconds": 24.9,
+      "nodeStatus": ["Start:Success", "Foundation Model:Success", "End:Success"],
+      "outputContractStatus": "PASS_DRAFT_ONLY",
+      "finalText": "{\"resultType\":\"STEP\",\"sourceEventId\":\"synthetic-event-001\",\"correlationId\":\"synthetic-corr-001\",\"title\":\"整理三页课堂汇报提纲\",\"userGoal\":\"整理一份三页课堂汇报提纲\",\"steps\":[\"确定汇报主题与核心论点，用一句话写下本次汇报要传达的关键信息\",\"规划三页内容分配：第一页引言与背景，第二页主体论述与证据，第三页结论与展望\",\"为每页撰写3-5个要点，标注每个要点所需的数据、案例或引用来源\",\"检查三页之间的逻辑衔接与时间分配，确保每页约3-5分钟讲解量\",\"整理为完整提纲文档，标注页码、标题层级与关键提示词\"],\"question\":\"\",\"errorCode\":\"\"}"
+    }
+  ],
+  "additionalPlatformHistory": {
+    "startedAtLocal": "2026-11-16 21:39:08",
+    "durationSeconds": 20.8,
+    "inputKind": "same synthetic task",
+    "nodeStatus": ["Start:Success", "Foundation Model:Success", "End:Success"],
+    "outputContractStatus": "PASS_DRAFT_ONLY",
+    "initiator": "unknown",
+    "observation": "Read-only Debugging history inspection on 2026-11-17; not counted as an agent-initiated call"
+  },
+  "planUsageObservedOn": "2026-11-17",
+  "planUsage": {
+    "plan": "Trial Edition",
+    "expiresAtLocal": "2026-11-30 23:59:59",
+    "cusUsed": 0,
+    "cusIncluded": 20,
+    "freeMaasTokensUsedDisplay": "2.94K",
+    "freeMaasTokensIncluded": 2000000,
+    "formalApiTokenBalance": null
+  },
+  "apiRequestId": null,
+  "apiSessionId": null,
+  "runtimeName": null,
+  "actualApiResponse": null,
+  "notes": "Final text observed in the AgentArts Trial Run UI. No real Runtime API or device call was made."
+}

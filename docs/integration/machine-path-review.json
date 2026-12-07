@@ -1,0 +1,9 @@
+{
+  "paths_needing_review": [
+    "UPGRADE_RECORD_2026-09-22.md",
+    "reports/TASK-00-audit.md",
+    "reports/UX_V3_1_integration_2026-10-29.md",
+    "reports/UX_V3_1_preferences_2026-11-01.md"
+  ],
+  "status": "pending_content_review"
+}
