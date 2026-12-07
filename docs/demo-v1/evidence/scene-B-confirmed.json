@@ -1,0 +1,115 @@
+{
+  "evidence": "LOCAL/RULE",
+  "realRequests": 0,
+  "persistentWrites": 0,
+  "kind": "READ_AUTHORIZED_SOURCE",
+  "steps": [
+    "打开「数据结构课程 · 作业要求」，找到第一条作业要求即可。"
+  ],
+  "message": "近期有3天从课程平台上的作业要求开始。如果这次也合适，可以沿用。",
+  "personalContext": {
+    "status": "matched",
+    "methodOrigin": "RULE",
+    "category": "data-structures",
+    "source": "SYNTHETIC_CONTEXT",
+    "method": "course_portal",
+    "timeBucket": "evening",
+    "timeZone": "Asia/Shanghai",
+    "observationIds": [
+      "synthetic-01",
+      "synthetic-03",
+      "synthetic-05"
+    ],
+    "observationCount": 3,
+    "observedFrom": "2026-12-01T12:00:00.000Z",
+    "lastObservedAt": "2026-12-05T12:00:00.000Z",
+    "expiresAt": "2026-12-19T12:00:00.000Z",
+    "freshness": "fresh",
+    "countsByState": {
+      "started": 3,
+      "paused": 0,
+      "completed": 0
+    },
+    "confidence": "repeated_observation",
+    "confirmation": "unconfirmed"
+  },
+  "tool": {
+    "status": "success",
+    "resources": [
+      {
+        "id": "data-structures-assignment",
+        "title": "数据结构课程 · 作业要求",
+        "summary": "用栈判断括号是否匹配，列出一个能通过的例子和一个应被拒绝的例子。"
+      }
+    ],
+    "source": "LOCAL_MCP_SYNTHETIC"
+  },
+  "outcome": {
+    "schemaVersion": "2.1.0",
+    "sourceEventId": "a8905a78-674b-4296-87c5-95bd1343011b",
+    "correlationId": "a8905a78-674b-4296-87c5-95bd1343011b",
+    "providerId": "demo-v1-rule",
+    "providerVersion": "1.0",
+    "resultType": "STEP",
+    "plan": {
+      "schemaVersion": "2.1.0",
+      "planId": "93bccc74-de23-4c66-8fa1-e729919127b9",
+      "planRevision": 1,
+      "title": "数据结构作业",
+      "userGoal": "我今天要写数据结构作业，但一直不想开始，帮我找课程作业要求。",
+      "steps": [
+        {
+          "stepId": "289e53e4-794d-48e2-ab30-0637072eef67",
+          "order": 0,
+          "text": "打开「数据结构课程 · 作业要求」，找到第一条作业要求即可。",
+          "status": "proposed",
+          "estimatedStartMinutes": 2
+        }
+      ],
+      "firstStepId": "289e53e4-794d-48e2-ab30-0637072eef67",
+      "sourceEventId": "a8905a78-674b-4296-87c5-95bd1343011b",
+      "plannerProvider": "demo-v1-rule",
+      "plannerVersion": "1.0"
+    }
+  },
+  "raw": "{\"resultType\":\"STEP\",\"sourceEventId\":\"a8905a78-674b-4296-87c5-95bd1343011b\",\"correlationId\":\"a8905a78-674b-4296-87c5-95bd1343011b\",\"title\":\"数据结构作业\",\"userGoal\":\"我今天要写数据结构作业，但一直不想开始，帮我找课程作业要求。\",\"steps\":[\"打开「数据结构课程 · 作业要求」，找到第一条作业要求即可。\"],\"question\":\"\",\"errorCode\":\"\"}",
+  "workflowStatus": "AWAITING_CONFIRMATION",
+  "confirmationStatus": "SYNC_RETRYABLE",
+  "card": {
+    "schemaVersion": "2.1.0",
+    "cardId": "card_action_task_93bccc74-de23-4c66-8fa1-e729919127b9_93bccc74-de23-4c66-8fa1-e729919127b9_1_289e53e4-794d-48e2-ab30-0637072eef67_1",
+    "taskId": "task_93bccc74-de23-4c66-8fa1-e729919127b9",
+    "actionId": "action_task_93bccc74-de23-4c66-8fa1-e729919127b9_93bccc74-de23-4c66-8fa1-e729919127b9_1_289e53e4-794d-48e2-ab30-0637072eef67",
+    "actionRevision": 1,
+    "stepId": "289e53e4-794d-48e2-ab30-0637072eef67",
+    "title": "数据结构作业",
+    "action": "打开「数据结构课程 · 作业要求」，找到第一条作业要求即可。",
+    "expiresAt": "2026-12-06T13:25:01.365Z",
+    "choices": [
+      "start",
+      "complete",
+      "change",
+      "pause"
+    ]
+  },
+  "beforeConfirmation": {
+    "tasks": 0,
+    "actions": 0,
+    "outbox": 0
+  },
+  "afterConfirmation": {
+    "tasks": 1,
+    "actions": 1,
+    "outbox": 1
+  },
+  "simulatedDeviceCalls": 1,
+  "toolAudit": {
+    "requestsReceived": 3,
+    "toolCallsReceived": 1,
+    "toolCallsExecuted": 1,
+    "authorizationRejected": 0,
+    "originRejected": 0,
+    "success": 1,
+    "empty": 0
+  }
+}

@@ -1,0 +1,3 @@
+Reachable candidate commits: 2
+Sensitive extension and .npmrc paths: 0
+Machine paths and content scan still required. No source history imported.

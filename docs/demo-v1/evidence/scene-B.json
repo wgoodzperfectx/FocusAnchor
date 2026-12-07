@@ -1,0 +1,41 @@
+{
+  "evidence": "LOCAL/RULE",
+  "realRequests": 0,
+  "persistentWrites": 0,
+  "kind": "TOOL_CONFIRMATION",
+  "message": "需要时可以只读查询已选课程资源。你也可以跳过查找。",
+  "toolRequest": {
+    "tool": "lookup_course_resources",
+    "courseId": "demo-data-structures",
+    "access": "read"
+  },
+  "personalContext": {
+    "status": "matched",
+    "methodOrigin": "RULE",
+    "category": "data-structures",
+    "source": "SYNTHETIC_CONTEXT",
+    "method": "course_portal",
+    "timeBucket": "evening",
+    "timeZone": "Asia/Shanghai",
+    "observationIds": [
+      "synthetic-01",
+      "synthetic-03",
+      "synthetic-05"
+    ],
+    "observationCount": 3,
+    "observedFrom": "2026-12-01T12:00:00.000Z",
+    "lastObservedAt": "2026-12-05T12:00:00.000Z",
+    "expiresAt": "2026-12-19T12:00:00.000Z",
+    "freshness": "fresh",
+    "countsByState": {
+      "started": 3,
+      "paused": 0,
+      "completed": 0
+    },
+    "confidence": "repeated_observation",
+    "confirmation": "unconfirmed"
+  },
+  "toolAudit": {
+    "toolCallsExecuted": 0
+  }
+}

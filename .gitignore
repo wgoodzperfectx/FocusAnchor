@@ -1,0 +1,27 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# Local device previews, credentials and generated packages
+**/.preview/
+*.dpapi
+*.p12
+*.p7b
+*.jks
+*.keystore
+*.hap
+.env
+.env.*
+
+.npmrc
+*.cer
+*.csr

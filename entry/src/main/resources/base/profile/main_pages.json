@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/SettingsPage",
+    "pages/FocusPage",
+    "pages/GuidePage",
+    "pages/StepSessionPage",
+    "pages/BackendDemoPage"
+  ]
+}
