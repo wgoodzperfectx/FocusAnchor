@@ -15,6 +15,13 @@ description: Use when FocusAnchor receives authorized context events (time, task
 - `ABSTAIN`、`DEFER` 是合法且有价值的结果，不是失败。
 - 建议被接受后仍需用户确认才能进入规划或行动；本 Skill 不声称已执行或已送达。
 
+### 本 Skill 不做什么（重要）
+
+- **不采集上下文**：`contextFeatures` 由调用方提供（M1 的特征摘要、合成数据或授权历史摘要）。本 Skill 不读取设备、应用使用、位置或心率，因此**不替代 M1 的感知与特征工程**。
+- **不接入 App 的 Channel C**：当前 Demo 运行在平台单智能体上；手机端的主动介入路径仍是本地规则/Mock，本 Skill 不参与该运行时决策。
+- **不替代 G0**：授权、勿扰、频率预算、停止与撤权由本地门控执行；本 Skill 只能在契约内选择沉默，不能执行或绕过门控。
+- **不是训练模型**：没有校准阈值、效用函数或用户数据训练，不能用于声称介入收益、预测准确率或临床效果。
+
 ## 输入
 
 调用方传入一个 JSON 对象，最小字段见 [决策契约](references/decision-contract.md)：
