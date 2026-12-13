@@ -90,7 +90,7 @@ export async function invokeAgentArtsWorkflow({ baseUrl, runtimeName, endpointNa
       typeof fetchImpl !== 'function' ||
       (onDiagnostic !== undefined && typeof onDiagnostic !== 'function') ||
       !Number.isInteger(timeoutMs) ||
-      timeoutMs < 1 || timeoutMs > 60000) {
+      timeoutMs < 1 || timeoutMs > 120000) {
     throw new AgentArtsInvocationError('AGENTARTS_INVALID_CONFIG');
   }
   let body;

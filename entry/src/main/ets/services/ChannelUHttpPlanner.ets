@@ -29,7 +29,7 @@ export class ChannelUHttpPlanner implements TaskPlannerProvider {
         method: http.RequestMethod.POST,
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${this.token}` },
         extraData: JSON.stringify(body),
-        connectTimeout: 5000, readTimeout: 60000
+        connectTimeout: 5000, readTimeout: 90000
       });
       if (response.responseCode !== 200 || typeof response.result !== 'string' || response.result.length > 32768) {
         throw new Error('PLANNER_HTTP_FAILED');

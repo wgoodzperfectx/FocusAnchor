@@ -56,7 +56,7 @@ export function createAgentArtsApiKeyTaskPlanner({ makeLocalIdentity,
   if (typeof makeLocalIdentity !== 'function' || typeof keySource !== 'function' ||
       typeof fetchImpl !== 'function' || typeof sessionIdFactory !== 'function' ||
       (onDiagnostic !== undefined && typeof onDiagnostic !== 'function') ||
-      !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000) {
+      !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 120000) {
     throw new AgentArtsInvocationError('AGENTARTS_INVALID_CONFIG');
   }
   return {

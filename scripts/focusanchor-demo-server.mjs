@@ -40,7 +40,7 @@ function paired(header, token) {
 /** The pairing token is independent of the AgentArts Runtime Key. No cloud call in Replay. */
 export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('hex'),
   liveBudget = 0, allowLiveOnce = false, liveKeySource, fetchImpl, replayResponse,
-  workflowTimeoutMs = 55000, liveDiagnostic, liveCapture, runtimeProfile = 'legacy' } = {}) {
+  workflowTimeoutMs = 95000, liveDiagnostic, liveCapture, runtimeProfile = 'legacy' } = {}) {
   if (typeof token !== 'string' || token.length < 24 || token.length > 128 || /\s/.test(token)) {
     throw new Error('INVALID_PAIRING_TOKEN');
   }
@@ -86,7 +86,7 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
   const livePlanner = createAgentArtsApiKeyTaskPlanner({
     runtimeProfile,
     makeLocalIdentity: identity,
-    timeoutMs: 45000,
+    timeoutMs: 85000,
     ...(liveDiagnostic ? { onDiagnostic: liveDiagnostic } : {}),
     ...(liveCapture ? { onWorkflowResponse: liveCapture } : {}),
     ...(liveKeySource ? { keySource: liveKeySource } : {}),
@@ -201,7 +201,7 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
       failure(res, 502, code);
     }
   });
-  server.requestTimeout = 70000;
+  server.requestTimeout = 120000;
   server.headersTimeout = 10000;
   return { server, token, get liveRemaining() { return liveRemaining; },
     snapshot: () => runtime.store.read() };
