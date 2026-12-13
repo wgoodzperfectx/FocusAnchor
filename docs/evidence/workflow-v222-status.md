@@ -55,9 +55,11 @@ Windows credential entry (hidden prompt, current-user DPAPI, refuses an existing
 powershell -NoProfile -File scripts/store-agentarts-runtime-inbound-key.ps1 -RuntimeProfile v222
 powershell -NoProfile -File scripts/start-channel-u-protected.ps1 -Preflight -RuntimeProfile v222
 powershell -NoProfile -File scripts/start-channel-u-protected.ps1 -AllowLiveOnce -RuntimeProfile v222
+# 2026-12-13: explicit multi-request budget for demo capture (default remains off)
+powershell -NoProfile -File scripts/start-channel-u-protected.ps1 -LiveBudget 3 -RuntimeProfile v222
 ```
 
-The fixed v222 profile selects `focusanchorv222demo`; legacy selects `focusacnhordemov1`. Each Live server process permits one request and never automatically retries. Stop any existing local server before changing profiles. Use `-RuntimeProfile legacy` to roll back locally; the old Runtime and old DPAPI file are preserved. A new Live call can incur fees and requires the project owner's applicable authorization.
+The fixed v222 profile selects `focusanchorv222demo`; legacy selects `focusacnhordemov1`. Each Live server process permits an explicit budget (default 0; `-AllowLiveOnce` equals 1; `-LiveBudget 1..10` for a controlled demo) and never automatically retries. Stop any existing local server before changing profiles. Use `-RuntimeProfile legacy` to roll back locally; the old Runtime and old DPAPI file are preserved. A new Live call can incur fees and requires the project owner's applicable authorization.
 
 The 2026-12-07 validation made one Runtime inference request. Platform overview displayed approximately 0.11万 Tokens, 0.06/20 cumulative CU and 0.00 daily CU; exact request token breakdown and cash charges were unavailable. These rounded/delayed counters do not prove zero cost. The stored terminal capture is not a verbatim full SSE export; the diagnostic trace separately established HTTP and terminal validation. No full SSE or status value has been fabricated.
 

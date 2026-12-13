@@ -39,10 +39,16 @@ function paired(header, token) {
 
 /** The pairing token is independent of the AgentArts Runtime Key. No cloud call in Replay. */
 export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('hex'),
-  allowLiveOnce = false, liveKeySource, fetchImpl, replayResponse,
+  liveBudget = 0, allowLiveOnce = false, liveKeySource, fetchImpl, replayResponse,
   workflowTimeoutMs = 55000, liveDiagnostic, liveCapture, runtimeProfile = 'legacy' } = {}) {
   if (typeof token !== 'string' || token.length < 24 || token.length > 128 || /\s/.test(token)) {
     throw new Error('INVALID_PAIRING_TOKEN');
+  }
+  // liveBudget is an explicit per-process ceiling. allowLiveOnce is the legacy 1-request alias.
+  if (allowLiveOnce && liveBudget !== 0) throw new Error('CONFLICTING_LIVE_BUDGET');
+  const resolvedLiveBudget = allowLiveOnce ? 1 : liveBudget;
+  if (!Number.isInteger(resolvedLiveBudget) || resolvedLiveBudget < 0 || resolvedLiveBudget > 10) {
+    throw new Error('INVALID_LIVE_BUDGET');
   }
   const runtime = createMockRuntime(Date.now());
   runtime.deps.now = () => Date.now();
@@ -58,7 +64,7 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
     scopes: consent.granted ? ['focus_support'] : []
   });
   const workflow = new WorkflowV21(runtime.deps);
-  let liveRemaining = allowLiveOnce ? 1 : 0;
+  let liveRemaining = resolvedLiveBudget;
   let queue = Promise.resolve();
   const serial = work => {
     const next = queue.then(work, work);
@@ -88,8 +94,8 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
   });
   const server = createServer(async (req, res) => {
     if (req.method === 'GET' && req.url === '/health') {
-      respond(res, 200, { status: 'READY', schemaVersion: '2.1.0',
-        modes: ['mock', 'replay', ...(liveRemaining ? ['live'] : [])] });
+      respond(res, 200, { status: 'READY', schemaVersion: '2.1.0', liveRemaining,
+        modes: ['mock', 'replay', ...(liveRemaining > 0 ? ['live'] : [])] });
       return;
     }
     if (req.method !== 'POST' || !['/v1/consent', '/v1/planner', '/v1/proposals', '/v1/confirmations'].includes(req.url)) {
@@ -115,10 +121,10 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
               event.payload.text.length > 500) {
             return { http: 400, payload: { status: 'FAILED_SAFE', code: 'INVALID_PLANNER_REQUEST' } };
           }
-          if (body.mode === 'live' && liveRemaining !== 1) {
+          if (body.mode === 'live' && liveRemaining < 1) {
             return { http: 403, payload: { status: 'BLOCKED', code: 'LIVE_NOT_ENABLED' } };
           }
-          if (body.mode === 'live') liveRemaining = 0;
+          if (body.mode === 'live') liveRemaining -= 1;
           const outcome = structuredClone(await (body.mode === 'live' ? livePlanner : replayPlanner).plan({ event }));
           if (body.mode === 'replay') {
             outcome.providerId = 'agentarts-e3-structure-replay';
@@ -148,10 +154,10 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
           if (!consent.granted || body.consentVersion !== consent.version) {
             return { http: 403, payload: { status: 'BLOCKED', code: 'CONSENT_REQUIRED_OR_REVOKED' } };
           }
-          if (body.mode === 'live' && liveRemaining !== 1) {
+          if (body.mode === 'live' && liveRemaining < 1) {
             return { http: 403, payload: { status: 'BLOCKED', code: 'LIVE_NOT_ENABLED' } };
           }
-          if (body.mode === 'live') liveRemaining = 0; // Consumed before transport; never retry.
+          if (body.mode === 'live') liveRemaining -= 1; // Consumed before transport; never retry.
           runtime.deps.planner = body.mode === 'mock' ? runtime.planner :
             body.mode === 'replay' ? replayPlanner : livePlanner;
           const now = Date.now();
@@ -203,10 +209,16 @@ export function createFocusAnchorDemoServer({ token = randomBytes(32).toString('
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const allowLiveOnce = process.argv.includes('--allow-live-once');
+  const budgetArg = process.argv.find(item => item.startsWith('--live-budget='));
+  const budgetIndex = process.argv.indexOf('--live-budget');
+  const rawBudget = budgetArg ? budgetArg.slice('--live-budget='.length)
+    : budgetIndex >= 0 ? process.argv[budgetIndex + 1] : undefined;
+  if (allowLiveOnce && rawBudget !== undefined) throw new Error('CONFLICTING_LIVE_BUDGET');
+  const liveBudget = allowLiveOnce ? 1 : Number(rawBudget ?? 0);
   const port = Number(process.env.FOCUSANCHOR_DEMO_PORT ?? 8765);
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('INVALID_PORT');
   const capturePath = process.env.FOCUSANCHOR_LIVE_CAPTURE_FILE;
-  const app = createFocusAnchorDemoServer({ allowLiveOnce,
+  const app = createFocusAnchorDemoServer({ liveBudget,
     ...(process.env.FOCUSANCHOR_LOCAL_PAIRING_TOKEN ? { token: process.env.FOCUSANCHOR_LOCAL_PAIRING_TOKEN } : {}),
     runtimeProfile: process.env.FOCUSANCHOR_RUNTIME_PROFILE ?? 'legacy',
     ...(capturePath ? { liveCapture: response => appendFileSync(capturePath,
@@ -219,6 +231,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     // This one-use local pairing token is separate from the Runtime API Key.
     process.stdout.write(`FocusAnchor Demo: http://127.0.0.1:${port}\n`);
     process.stdout.write(`Pairing token: ${app.token}\n`);
-    process.stdout.write(`Live budget: ${allowLiveOnce ? 'one request' : 'disabled'}\n`);
+    process.stdout.write(`Live budget: ${liveBudget === 0 ? 'disabled' : `${liveBudget} request(s), remaining ${app.liveRemaining}`}\n`);
   });
 }

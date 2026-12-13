@@ -122,6 +122,45 @@ test('Live is opt-in, makes one injected transport call and never falls back to 
     } });
 });
 
+test('Live budget allows an explicit number of calls and then blocks without retry', async () => {
+  let calls = 0;
+  await withServer(async ({ app, base, post }) => {
+    const health = await (await fetch(`${base}/health`)).json();
+    assert.equal(health.liveRemaining, 3);
+    assert.ok(health.modes.includes('live'));
+    await post('/v1/consent', { granted: true, version: 1 });
+    for (let index = 1; index <= 3; index += 1) {
+      const result = await post('/v1/proposals', { mode: 'live', requestId: `live-budget-00${index}`,
+        title: '报告', text: '写报告', consentVersion: 1 });
+      assert.equal(result.http, 200);
+      assert.equal(result.body.status, 'AWAITING_CONFIRMATION');
+      assert.equal(app.liveRemaining, 3 - index);
+    }
+    assert.equal(calls, 3);
+    const fourth = await post('/v1/proposals', { mode: 'live', requestId: 'live-budget-004',
+      title: '报告', text: '写报告', consentVersion: 1 });
+    assert.equal(fourth.http, 403);
+    assert.equal(fourth.body.code, 'LIVE_NOT_ENABLED');
+    assert.equal(calls, 3);
+    assert.equal((await app.snapshot()).tasks.length, 0);
+  }, { liveBudget: 3, liveKeySource: () => 'synthetic-offline-key',
+    fetchImpl: async (_url, options) => {
+      calls++;
+      const query = JSON.parse(JSON.parse(options.body).inputs.query);
+      return { ok: true, status: 200, text: async () => e3PostmanShapeSse({ draft: {
+        sourceEventId: query.sourceEventId, correlationId: query.correlationId,
+        userGoal: query.userGoal, title: query.userGoal
+      } }) };
+    } });
+});
+
+test('Live budget rejects invalid or conflicting configuration', () => {
+  assert.throws(() => createFocusAnchorDemoServer({ token, liveBudget: 11 }), /INVALID_LIVE_BUDGET/);
+  assert.throws(() => createFocusAnchorDemoServer({ token, liveBudget: -1 }), /INVALID_LIVE_BUDGET/);
+  assert.throws(() => createFocusAnchorDemoServer({ token, liveBudget: 2, allowLiveOnce: true }),
+    /CONFLICTING_LIVE_BUDGET/);
+});
+
 test('HTTP proposal timeout fails safely without an Action or implicit retry', async () => {
   let calls = 0;
   await withServer(async ({ app, post }) => {
