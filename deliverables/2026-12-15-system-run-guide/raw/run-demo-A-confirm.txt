@@ -1,0 +1,68 @@
+{
+  "evidence": "LOCAL/RULE",
+  "realRequests": 0,
+  "persistentWrites": 0,
+  "kind": "STEP",
+  "steps": [
+    "打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。"
+  ],
+  "outcome": {
+    "schemaVersion": "2.1.0",
+    "sourceEventId": "1b769617-d4fe-4e4c-83df-a6320c2e82e6",
+    "correlationId": "1b769617-d4fe-4e4c-83df-a6320c2e82e6",
+    "providerId": "demo-v1-rule",
+    "providerVersion": "1.0",
+    "resultType": "STEP",
+    "plan": {
+      "schemaVersion": "2.1.0",
+      "planId": "ddc4928a-d601-4b78-8266-4373117a4b61",
+      "planRevision": 1,
+      "title": "整理数据库实验报告",
+      "userGoal": "我想开始整理数据库实验报告。",
+      "steps": [
+        {
+          "stepId": "6205cc93-9273-498a-ae37-89ca15f95060",
+          "order": 0,
+          "text": "打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。",
+          "status": "proposed",
+          "estimatedStartMinutes": 2
+        }
+      ],
+      "firstStepId": "6205cc93-9273-498a-ae37-89ca15f95060",
+      "sourceEventId": "1b769617-d4fe-4e4c-83df-a6320c2e82e6",
+      "plannerProvider": "demo-v1-rule",
+      "plannerVersion": "1.0"
+    }
+  },
+  "raw": "{\"resultType\":\"STEP\",\"sourceEventId\":\"1b769617-d4fe-4e4c-83df-a6320c2e82e6\",\"correlationId\":\"1b769617-d4fe-4e4c-83df-a6320c2e82e6\",\"title\":\"整理数据库实验报告\",\"userGoal\":\"我想开始整理数据库实验报告。\",\"steps\":[\"打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。\"],\"question\":\"\",\"errorCode\":\"\"}",
+  "workflowStatus": "AWAITING_CONFIRMATION",
+  "confirmationStatus": "SYNC_RETRYABLE",
+  "card": {
+    "schemaVersion": "2.1.0",
+    "cardId": "card_action_task_ddc4928a-d601-4b78-8266-4373117a4b61_ddc4928a-d601-4b78-8266-4373117a4b61_1_6205cc93-9273-498a-ae37-89ca15f95060_1",
+    "taskId": "task_ddc4928a-d601-4b78-8266-4373117a4b61",
+    "actionId": "action_task_ddc4928a-d601-4b78-8266-4373117a4b61_ddc4928a-d601-4b78-8266-4373117a4b61_1_6205cc93-9273-498a-ae37-89ca15f95060",
+    "actionRevision": 1,
+    "stepId": "6205cc93-9273-498a-ae37-89ca15f95060",
+    "title": "整理数据库实验报告",
+    "action": "打开空白便签，写下一句你希望在「整理数据库实验报告」里讲清的内容，写一句即可。",
+    "expiresAt": "2026-12-14T17:19:19.701Z",
+    "choices": [
+      "start",
+      "complete",
+      "change",
+      "pause"
+    ]
+  },
+  "beforeConfirmation": {
+    "tasks": 0,
+    "actions": 0,
+    "outbox": 0
+  },
+  "afterConfirmation": {
+    "tasks": 1,
+    "actions": 1,
+    "outbox": 1
+  },
+  "simulatedDeviceCalls": 1
+}

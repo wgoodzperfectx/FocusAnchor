@@ -1,0 +1,7 @@
+{
+  "evidence": "LOCAL/RULE",
+  "realRequests": 0,
+  "persistentWrites": 0,
+  "kind": "SUPPORT_ONLY",
+  "message": "好，先把待办放在一边。你可以歇一会儿，想说什么再说。"
+}
