@@ -447,12 +447,51 @@ Skill 输出样例（`skills/focusanchor-intervention-policy`）：
 
 ### E. 测试记录、模型实验及补充材料
 
-- 本地测试：Node 292/292（2026-12-13，本分支）；专项 26/26；演示服务 8/8；Skill 契约 4/4；Local MCP 11/11。
-- 平台：三条决策验证（2026-12-14）；Skill / Agent / Environment / 模型配置见 `deliverables/2026-12-14-platform-demo/`。
-- Live：2026-12-07（HTTP 200、22.368 s、STEP 4 步）与 2026-12-13（17.48 s、确认后 SYNC_RETRYABLE）记录见 `docs/local-demo/`。
-- 平台模型历史问题：旧 `providerdeepseek` 调用超时（截图 06 与交付包）；改用 `deepseek-flash` 后成功。
-- 建模实验未在本轮重跑：M1 使用 WESAD 内部主体隔离实验，NURSE 外部测试 FAIL；M2 使用 MPUD 通知点击代理，`need_score=null`；回放不可生产执行。详细方法与结果见 V5 技术档案建模章节（`FocusAnchor_Competition_20261208/V5_战略重构与规范化/`），不把历史结果当作本轮重跑。
+> 口径说明：不同日期、分支与工作树下的用例集合不同（如 187、204、208、219、230、249、255、261、270、274、292、327 等），**不可相加**；entry 33 / wear 34 指构建任务数，不是测试通过率。以下除注明“本轮”外均为历史记录，本轮未重新执行。
 
+#### E.1 工程与产品测试时间线
+
+| 日期 | 范围 | 结果 | 说明 |
+|---|---|---|---|
+| 2026-11-16 | 集成树：Workflow / 手机 / 手表 / AgentArts 适配器 | 集成 Node 19/19；手表 10/10；素材 9 项；Workflow 源 187/187；适配器 9/9；手机与手表 SDK 构建通过 | 手机 UX 树 57/59，2 项因缺少 Mock 文件失败；模拟器、真机、AgentArts API 未运行 |
+| 2026-11-17 | 手机 App 全量 | 208/208 | PlannerOutcome（STEP/CLARIFY/ERROR）兼容与严格校验；手机 Hvigor 构建成功 |
+| 2026-11-19 | 手机 App 全量 | 219/219 | 本地 PlannerOutcome、Channel C 本地路径与 IAM 回调适配测试；手机与手表 SDK 构建通过；真实 API 尚未通过 |
+| 2026-11-20 | 手机 App 全量 | 219/219 | 真实 API 联调仍受限；无新增云调用 |
+| 2026-11-21 | 本地一键 Demo 与 Node 全量 | Node 230/230；建模测试 7/7；Case U / C / ABSTAIN 通过 | M1/M2 为研究回放或合成 Mock，非生产触达 |
+| 2026-11-23 | 零网络定向测试 | 24/24 | 此前一次真实调用返回 FAILED_SAFE，未成功；本轮未再调用 |
+| 2026-11-27 | Node 全量与本地后端 | 249/249；Case U / C / ABSTAIN 通过 | 手机与手表 HAP 构建成功；模拟器安装与 Replay 提交完成；Live 未调用 |
+| 2026-11-30 | Node 全量 | 255/255 | Channel U HTTP Planner 与手表 Mock 接收器加入；手机与手表构建成功 |
+| 2026-12-01 | Node 全量与手表同步 | Node 261/261；手表 Mock / 同步 9/9；手表构建 17 任务成功 | 首次 Live 尝试：HTTP 200 19.299 s、终态 35.804 s，但 App 显示 DEPENDENCY_FAILED；随后通过正常入口完成 Live 闭环：HTTP 200 6.842 s、STEP 待确认、保存与重启恢复 |
+| 2026-12-06 | Demo V1 与手机模拟器 | App 270/270；冻结回放 46/46；Demo 与 Skill 43/43；候选 17/17；Live Trial 3/3 | 39 条增量评测：Demo 臂 32 PASS / 0 FAIL / 7 NOT_RUN；V2.2.2 本地路径 2 PASS / 8 FAIL / 29 NOT_RUN；手机 Mock UI 与 HAP 成功 |
+| 2026-12-07 | 集成发布候选 | 全量 327/327；手表 17/17；素材 9 项；Demo 37/37；Modeling 自动化 Node 6/6、Python 9/9 | entry 33 / wear 34 构建任务成功（未签名）；Demo A 确认流程通过；未新增 Live |
+| 2026-12-07 | V2.2.2 手机 Live E2E | Node 274/274；手机 HAP 构建成功；Live 1 次 HTTP 200、22.368 s、STEP 4 步 | 确认前 0 任务、确认后 1；强停重启后同一 Action 保留；真实关闭本地后端后安全失败；模拟器证据，不是真机跨端 |
+| 2026-12-13（本轮） | 本运行说明对应分支 | Node 292/292；专项 26/26；演示服务 8/8；Skill 契约 4/4；Local MCP 11/11 | 新增 Live 预算与超时测试；Live 复核 HTTP 200 17.48 s；确认后 SYNC_RETRYABLE |
+| 2026-12-14（本轮） | 平台单智能体 | Skill 三条决策均验证：INTERVENE / ABSTAIN / ASK | 旧模型提供方调用超时；改用 deepseek-flash 后成功；Environment 与 Agent 创建完成 |
+
+#### E.2 失败与未通过记录（保留）
+
+- 2026-11-16：手机 UX 树 57/59，2 项测试因缺少 Mock 文件失败。
+- 2026-11-19 至 11-20：真实 AgentArts API 联调受 IAM 路径限制，未取得真实响应。
+- 2026-11-23：一次真实调用返回 FAILED_SAFE，未定位成功。
+- 2026-12-01：首次 Live 尝试终态已到达但 App 显示 DEPENDENCY_FAILED；同日后续入口验证成功，两者分别记录。
+- 2026-12-06：V2.2.2 本地路径 2 PASS / 8 FAIL / 29 NOT_RUN；39 条增量评测中 7 条 NOT_RUN。
+- 2026-12-14：旧模型提供方 providerdeepseek 调用超时（连接/超时），非 Skill 或 Agent 挂载问题。
+- 始终未验证：真实手表配对 / ACK、真实心率、签名身份、生产 Channel C、长期用户效果；本轮 HAP 重建与用户研究 NOT_RUN；平台 6 条输入全覆盖尚未完成。
+
+#### E.3 模型实验记录（历史，本轮未重跑）
+
+- **M1 / Context Estimator**：基于 WESAD 的内部主体隔离实验；30 / 60 / 120 秒窗口分别对应各自冻结模型；已有 270 条折级与校准结果。NURSE 外部测试 FAIL（外部域 AUROC 约 0.53–0.55，低于可用门槛），不得进入生产主动触达。
+- **M2 / Intervention Policy**：基于 MPUD 问卷的通知点击代理，只预测“是否点击”，不等于真实介入需要或收益；need_score = null；当前方法为规则与监督学习，不是 RL。研究回放 executable = false，不可用于生产执行。
+- **本地 Demo 的 M1/M2**：2026-11-21 的 U/C/ABSTAIN 演示中，M1 与 M2 的 ABSTAIN 来自研究回放，INTERVENE 来自 Mock；非训练模型在线推理。
+- **补充**：2026-12-04 文献阶段核对 31 份 PDF，S12、E04（WESAD）、E06（HeartSteps）、E17（Implementation Intentions）仍缺；知识库本地 Demo 范围批准 37 条、可检索 13 条，不代表全库或平台审批。
+- 用户研究：NOT_RUN；现有指标均为工程与模型离线指标，不代表用户收益。
+
+#### E.4 补充材料索引（不含本地路径）
+
+- 截图与图注：见附录 D。
+- 平台 Skill / Agent / Environment / 模型配置与重建步骤：见附录 B 与附录 A.8。
+- 历史 Live 记录、诊断与确认截图：见附录 D 中手机 Live 图组，及 6.2 / 6.3 正文。
+- 模型实验的方法、折级、校准与外部验证：以《FocusAnchor 完整技术档案》建模章节为准，本文不重复其表格与数值。
 ---
 
 ## 未覆盖小节（运行说明无对应内容，需由 V5/V4 技术档案补齐）
