@@ -1,0 +1,19 @@
+✔ MCP initialization and discovery expose just the read-only course lookup (40.2812ms)
+✔ explicit local consent reaches the tool once and returns synthetic course resources (12.8059ms)
+✔ denial and missing or nonboolean consent dispatch zero MCP requests (1.2455ms)
+✔ HTTP rejects missing authorization and untrusted origins before MCP dispatch (6.2137ms)
+✔ a valid but unlisted course returns an audited empty result (5.9612ms)
+✔ the synthetic rubric fixture is ordered and authorization applies per lookup (7.4159ms)
+✔ Demo B can look up the synthetic data structures assignment requirements (5.7094ms)
+✔ malformed arguments and attempts to invoke another tool never execute a lookup (4.3547ms)
+✔ a closed endpoint is unavailable and an external endpoint is rejected (3.0094ms)
+✔ a real HTTP timeout finishes within the lookup deadline without retrying (120.0263ms)
+✔ an HTTP 500 remains a failure without leaking upstream response text (6.3242ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.7525

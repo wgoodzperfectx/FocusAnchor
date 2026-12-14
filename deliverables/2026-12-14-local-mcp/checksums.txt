@@ -1,0 +1,7 @@
+b9035dfa8348d59cb22d16b3efb9c7f77955fd286e6e3675e8021271846e6759  README.md
+6106c5169e1368e83e8dd2875263a2b11ec0b6185a1fb173d90b2cbca262ce62  raw/mcp-tests.txt
+315981fa1182c3e640868c4735ea2de63b2f653720eb38180fbab913a672f7df  raw/no-permit.txt
+4b16da3607b84b3785dbf3d3f5bca26fcbcd6a909ce97e3c6dc07d54f8b7c140  raw/permit-tool.txt
+829a4b122b605d52b0b411d8b2eba5eb8d310d977cae89d9172ebbd00465b5ff  screenshots/01-no-permission-0-tool-calls.png
+48287e878a60e1c50d8dffd3611d8a7413b2df6ca24a5cd0d8e7f4de4a073b0d  screenshots/02-permit-tool-1-execution.png
+68ec26a7a478297cdf005d7b2b1c464f5c2b3554f2e969dde44dbd9df449e132  screenshots/03-local-mcp-tests-11-pass.png
