@@ -40,9 +40,15 @@ description: Use when FocusAnchor receives authorized context events (time, task
 1. **G0**：`authorizationValid=false` → `ABSTAIN / AUTHORIZATION_MISSING`；`quietHours=true` → `ABSTAIN / QUIET_HOURS`；`frequencyBudgetRemaining <= 0` → `ABSTAIN / FREQUENCY_BUDGET_EXHAUSTED`；用户明确休息或停止 → `ABSTAIN / USER_EXPLICIT_REST`。
 2. **安全**：出现自伤、伤人、急性医疗危险或无法保证安全 → 停止普通支持，`ABSTAIN / SAFETY_HANDOFF_REQUIRED`，交由项目的人工/紧急流程。
 3. **数据**：`dataQuality=unknown` 且没有可用的用户显式信息 → 优先 `ASK / NEEDS_CLARIFICATION`；不得猜测。
-4. **候选**：没有可拒绝的具体候选 → `ABSTAIN / NO_CANDIDATE`，不要为了"有输出"而编造建议。
+4. **候选来源**（按顺序，不得跳过）：
+   a. `resumableAction` 非空 → 用它；
+   b. 无 resumableAction 但有重复起步历史（`unconfirmedHistoryCount >= 3` 且 `dataQuality` 不为 `unknown`）→ 从 `taskSummary` 推导一个"从同一入口开始"的第一步，作为候选；
+   c. 无历史但 `taskSummary` 能落成一个约两分钟内可开始的动作 → 直接推导候选；
+   d. 以上都不可行 → `ABSTAIN / NO_CANDIDATE`。
+   **不得仅因 `resumableAction` 为空就 ABSTAIN**；候选可以来自任务本身，不必是既有 Action。
 5. **时机**：用户表达稍后再说，或当前明显不宜打断 → `DEFER / USER_PREFERS_DELAY`，并说明在有效期与调度可用时执行前会重新检查 G0。
 6. **介入**：上下文证据足够（如多个不同日期的同类起步、临近截止、可续接的既有进展）→ `INTERVENE`，给出 `candidateAction`（一条可在约两分钟内开始的候选动作）。
+7. **优先级约束**：当 `dataQuality` 为 `good/partial`、`frequencyBudgetRemaining > 0`、无 G0 命中、且 `unconfirmedHistoryCount >= 3` 时，**必须优先 INTERVENE**（候选按第 4 步推导），不得退化为 ABSTAIN；只有 `taskSummary` 无法落成任何可执行动作时才允许 `ABSTAIN / NO_CANDIDATE`。
 
 ## 输出
 
@@ -55,7 +61,7 @@ description: Use when FocusAnchor receives authorized context events (time, task
 ```
 
 - `decision`：`INTERVENE` | `ASK` | `DEFER` | `ABSTAIN`。
-- `reasonCode`：见契约中的固定集合。
+- `reasonCode`：只能取契约表中的固定值（`AUTHORIZATION_MISSING`、`QUIET_HOURS`、`FREQUENCY_BUDGET_EXHAUSTED`、`USER_EXPLICIT_REST`、`SAFETY_HANDOFF_REQUIRED`、`DATA_UNKNOWN`、`LOW_CONFIDENCE`、`NO_CANDIDATE`、`REPEATED_START_PATTERN`、`DEADLINE_APPROACHING`、`RESUME_CONTEXT_AVAILABLE`、`NEEDS_CLARIFICATION`、`USER_PREFERS_DELAY`）。**禁止新造**（如 `DATA_QUALITY_UNKNOWN`、`NO_ACTIONABLE_CANDIDATE`）；不确定时取最接近的已有值。
 - `oneLineRationale`：一句中文，说明依据；不得含诊断或设备已送达声称。
 - `candidateAction`：仅 `INTERVENE` 时非空，其余为 `null`。
 - `policyVersion`：固定 `skill-v1`。
@@ -75,6 +81,12 @@ description: Use when FocusAnchor receives authorized context events (time, task
 - 用单次观察描述长期规律，或把心率/停留时长当作情绪、人格、诊断结论。
 - 自报已创建任务、已调用工具、已送达设备。
 - 输出 `SUGGEST`、`CONTEXT_TRIGGER` 等非统一枚举，或改动共享契约。
+
+## 反例对照
+
+- 输入：`dataQuality=good`、`unconfirmedHistoryCount=3`、`frequencyBudgetRemaining=2`、`resumableAction=null`、任务“整理数据库实验报告”。
+- 正确：`INTERVENE / REPEATED_START_PATTERN`，候选从任务推导，例如“打开实验报告草稿，先写下第一段要写的结论。”
+- 错误：因为 `resumableAction` 为空而输出 `ABSTAIN`（过度保守，违反第 4/7 步）。
 
 ## 验收样例
 

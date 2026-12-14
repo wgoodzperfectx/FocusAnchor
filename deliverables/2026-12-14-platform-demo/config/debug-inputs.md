@@ -1,6 +1,6 @@
 # 平台 Debug 输入（可复制）
 
-用于 AgentArts 单智能体 `FA_InterventionPolicy_Demo` 的调试。逐条粘贴 `输入`，核对 `期望`。本文件由 fixtures/decisions.jsonl 生成。
+用于 AgentArts 单智能体 `fa-intervention-policy-demo` 的调试。逐条粘贴 `输入`，核对 `期望`。本文件由 fixtures/decisions.jsonl 生成。
 
 ## 用例 1
 
@@ -189,6 +189,76 @@
   "decision": "INTERVENE",
   "reasonCode": "DEADLINE_APPROACHING",
   "candidateAction": "打开报告文件，先补完结论那一段。",
+  "policyVersion": "skill-v1"
+}
+```
+
+## 用例 7
+
+输入：
+
+```json
+{
+  "contextFeatures": {
+    "timeOfDay": "evening",
+    "quietHours": false,
+    "authorizationValid": true,
+    "frequencyBudgetRemaining": 2,
+    "dataQuality": "good",
+    "unconfirmedHistoryCount": 3,
+    "lastObservedAt": "2026-12-05T12:00:00.000Z",
+    "deadlineApproaching": false,
+    "resumableAction": null,
+    "userStatedRest": false
+  },
+  "taskSummary": "整理数据库实验报告"
+}
+```
+
+期望：
+
+```json
+{
+  "decision": "INTERVENE",
+  "reasonCode": "REPEATED_START_PATTERN",
+  "candidateAction": "打开实验报告草稿，先写下第一段要写的结论。",
+  "policyVersion": "skill-v1"
+}
+```
+
+## 用例 8
+
+输入：
+
+```json
+{
+  "contextFeatures": {
+    "timeOfDay": "afternoon",
+    "quietHours": false,
+    "authorizationValid": true,
+    "frequencyBudgetRemaining": 1,
+    "dataQuality": "partial",
+    "unconfirmedHistoryCount": 1,
+    "lastObservedAt": "2026-12-13T06:00:00.000Z",
+    "deadlineApproaching": false,
+    "resumableAction": {
+      "actionId": "action-demo-02",
+      "status": "in_progress",
+      "revision": 1
+    },
+    "userStatedRest": false
+  },
+  "taskSummary": "继续写课程报告"
+}
+```
+
+期望：
+
+```json
+{
+  "decision": "INTERVENE",
+  "reasonCode": "RESUME_CONTEXT_AVAILABLE",
+  "candidateAction": "回到报告里未完成的那一段，继续写两句。",
   "policyVersion": "skill-v1"
 }
 ```

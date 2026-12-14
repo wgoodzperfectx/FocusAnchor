@@ -53,9 +53,20 @@
 | | `NEEDS_CLARIFICATION` | 需要用户补充一项信息 |
 | | `USER_PREFERS_DELAY` | 用户希望稍后 |
 
-## 4. 优先级
+`reasonCode` 只能取上表固定值，**禁止新造**（例如 `DATA_QUALITY_UNKNOWN`、`NO_ACTIONABLE_CANDIDATE`）；不确定时取最接近的已有值。
 
-`G0` > 安全 > 数据质量 > 候选存在性 > 时机 > 介入。高优先级命中即返回，不得继续为"更主动"而降低门槛。
+## 4. 优先级与候选来源
+
+`G0` > 安全 > 数据质量 > 候选来源 > 时机 > 介入。高优先级命中即返回，不得继续为"更主动"而降低门槛。
+
+候选来源按顺序：
+
+1. `resumableAction` 非空 → 直接使用；
+2. 无 resumableAction，但 `unconfirmedHistoryCount >= 3` 且 `dataQuality != unknown` → 从 `taskSummary` 推导“从同一入口开始”的第一步；
+3. 无历史，但 `taskSummary` 可落成两分钟内可开始的动作 → 推导候选；
+4. 以上都不可行 → `ABSTAIN / NO_CANDIDATE`。
+
+**不得仅因 `resumableAction` 为空就 ABSTAIN。** 当数据质量可用、预算充足、无 G0 命中且存在重复起步时，必须优先 `INTERVENE`。
 
 ## 5. 与 M1/M2 的对应
 

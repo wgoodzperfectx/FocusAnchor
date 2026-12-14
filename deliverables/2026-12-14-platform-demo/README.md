@@ -1,32 +1,31 @@
-# FocusAnchor 平台演示交付包（2026-12-14）
+# FocusAnchor 平台演示交付包（2026-12-14 更新）
 
-本包是初赛 Demo 的**平台单端（E2）**证据与可重建配置。它证明：介入策略 Skill 已登记到 AgentArts、挂载到单智能体、并完成过一次真实模型调用。
+本包是初赛 Demo 的**平台单端（E2）**证据与可重建配置。
 
 ## 内容
 
 ```
-screenshots/   9 张平台截图（Skill 列表/详情、环境、Agent 挂载、模型、成功调用、修复前超时）
-config/        Agent/Skill/Environment/模型配置、System Prompt、6 条调试输入、重建步骤、Skill 包
+screenshots/  12 张（Skill 列表/详情、环境、Agent 挂载、模型、修复前超时、3 条决策结果）
+config/       Agent/Skill/Environment/模型配置、System Prompt、7 条调试输入、重建步骤、Skill 包
 ```
 
-## 已验证
+## 已验证（2026-12-14）
 
-| 项 | 结果 |
-|---|---|
-| Skill 导入 | `focusanchor-intervention-policy`，Available，2026-12-13 23:34:31 |
-| Environment | `fa-intervention-demo-env`，Public network |
-| Agent | `fa-intervention-policy-demo`，Skills 1/50 |
-| 模型 | `deepseek-flash`（API key / Bearer） |
-| Playground 调用 | **成功**：输入“写论文引言”（dataQuality=unknown）→ `decision: ASK`，`policyVersion: skill-v1` |
+| 用例 | 输入要点 | 输出 |
+|---|---|---|
+| A 重复起步 | evening / good / 3 次历史 / 无 resumableAction | `INTERVENE / REPEATED_START_PATTERN`，候选从任务推导 |
+| B 勿扰 | night / quietHours=true | `ABSTAIN / QUIET_HOURS`，candidateAction=null |
+| C 缺数据 | dataQuality=unknown | `ASK / NEEDS_CLARIFICATION` |
 
-## 已知缺口（必须保留）
+三条的 `reasonCode` 均在契约白名单内。截图：`screenshots/10-12`。
 
-- 这次输出的 `reasonCode` 为 `DATA_QUALITY_UNKNOWN`，**不在契约固定集合内**（契约是 `DATA_UNKNOWN` / `NEEDS_CLARIFICATION`）。决策语义正确，但枚举未被严格遵循，建议把 reasonCode 白名单写死在提示词里并重跑。
-- 只完成了 1 条输入的截图；6 条全覆盖仍未完成。
-- 平台单端证据，不代表已接入手机、手表或生产 Channel C；本 Skill 不是训练模型。
-- 早前 `providerdeepseek` 超时截图保留，用于说明修复前状态。
+## 关键修复
 
-## 使用
+原 Skill 把“候选”隐式限定为已有 `resumableAction`，导致 A 场景错误地 ABSTAIN。已改为四种候选来源（resumableAction → 重复历史推导 → 任务推导 → 放弃），并在 Agent System Prompt 中加入“必须优先 INTERVENE”的约束与 reasonCode 白名单。
 
-- 对外材料优先用 `screenshots/02`、`04`、`05` 三张（Skill 详情、Agent 挂载、成功调用）。
-- 重建按 `config/runbook.md`；密钥不在此包。
+## 已知边界
+
+- 平台 Skill 资产仍是 2026-12-13 23:34 导入版；本轮收紧规则写进了 **Agent System Prompt**，更新版 Skill 包在 `config/skill/`，下次可在控制台导入替换。
+- 覆盖 3 条关键用例，不是 6 条全覆盖；其余 4 条见 `config/debug-inputs.md`。
+- 平台单端证据，不代表已接入手机、手表或生产 Channel C；Skill 不是训练模型。
+- 6 条输入、模型 Token 消耗约 15 万（平台显示 Input 5 万/次量级），费用以账单为准。

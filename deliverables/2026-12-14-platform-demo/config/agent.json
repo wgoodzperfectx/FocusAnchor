@@ -18,7 +18,8 @@
       "focusanchor-intervention-policy"
     ],
     "builtInTools": [],
-    "accessDomain": "defaultgw-g4zdcobwgv.cn-southwest-2.huaweicloud-agentarts.com"
+    "accessDomain": "defaultgw-g4zdcobwgv.cn-southwest-2.huaweicloud-agentarts.com",
+    "promptUpdatedAt": "2026-12-14T11:20:00+08:00"
   },
   "skill": {
     "name": "focusanchor-intervention-policy",
@@ -32,27 +33,79 @@
     "auth": "API key (Bearer)",
     "modelService": "deepseek-flash"
   },
-  "observedRun": {
-    "at": "2026-12-14T11:09:00+08:00",
-    "input": {
-      "contextFeatures": {
-        "timeOfDay": "morning",
-        "quietHours": false,
-        "authorizationValid": true,
-        "frequencyBudgetRemaining": 2,
-        "dataQuality": "unknown",
-        "unconfirmedHistoryCount": 0,
-        "lastObservedAt": null
+  "observedRuns": [
+    {
+      "at": "2026-12-14T11:24:00+08:00",
+      "case": "A repeated start",
+      "input": {
+        "contextFeatures": {
+          "timeOfDay": "evening",
+          "quietHours": false,
+          "authorizationValid": true,
+          "frequencyBudgetRemaining": 2,
+          "dataQuality": "good",
+          "unconfirmedHistoryCount": 3,
+          "lastObservedAt": "2026-12-05T12:00:00.000Z",
+          "deadlineApproaching": false,
+          "resumableAction": null,
+          "userStatedRest": false
+        },
+        "taskSummary": "整理数据库实验报告"
       },
-      "taskSummary": "写论文引言"
+      "output": {
+        "decision": "INTERVENE",
+        "reasonCode": "REPEATED_START_PATTERN",
+        "oneLineRationale": "授权有效、预算充足、数据质量良好，且已有 3 次未确认的重复起步，应从同一入口切入推动实质进展。",
+        "candidateAction": "打开数据库实验报告文档，先通读并列出「实验目的 / 环境与工具 / 实验步骤 / 结果与分析」四部分的现有内容，用 2 分钟标出缺失或空白的部分，作为本轮整理的第一刀。",
+        "policyVersion": "skill-v1"
+      }
     },
-    "output": {
-      "decision": "ASK",
-      "reasonCode": "DATA_QUALITY_UNKNOWN",
-      "oneLineRationale": "当前 dataQuality 为 unknown 且 lastObservedAt 缺失，缺少可介入判断所需的观测数据，先补问再决定是否介入更稳妥。",
-      "candidateAction": null,
-      "policyVersion": "skill-v1"
+    {
+      "at": "2026-12-14T11:25:00+08:00",
+      "case": "B quiet hours",
+      "input": {
+        "contextFeatures": {
+          "timeOfDay": "night",
+          "quietHours": true,
+          "authorizationValid": true,
+          "frequencyBudgetRemaining": 3,
+          "dataQuality": "good",
+          "unconfirmedHistoryCount": 0,
+          "lastObservedAt": null,
+          "userStatedRest": false
+        },
+        "taskSummary": "准备明天的汇报"
+      },
+      "output": {
+        "decision": "ABSTAIN",
+        "reasonCode": "QUIET_HOURS",
+        "oneLineRationale": "当前处于夜间勿扰时段（quietHours=true），按 G0 规则不发起介入。",
+        "candidateAction": null,
+        "policyVersion": "skill-v1"
+      }
     },
-    "contractNote": "reasonCode DATA_QUALITY_UNKNOWN 不在契约固定集合内（契约值为 DATA_UNKNOWN / NEEDS_CLARIFICATION），说明模型未严格遵循 reasonCode 白名单；决策语义正确，枚举一致性待收紧。"
-  }
+    {
+      "at": "2026-12-14T11:26:00+08:00",
+      "case": "C data unknown",
+      "input": {
+        "contextFeatures": {
+          "timeOfDay": "morning",
+          "quietHours": false,
+          "authorizationValid": true,
+          "frequencyBudgetRemaining": 2,
+          "dataQuality": "unknown",
+          "unconfirmedHistoryCount": 0,
+          "lastObservedAt": null
+        },
+        "taskSummary": "写论文引言"
+      },
+      "output": {
+        "decision": "ASK",
+        "reasonCode": "NEEDS_CLARIFICATION",
+        "oneLineRationale": "数据质量标记为 unknown 且无用户显式信息，先澄清论文题目、学科方向与引言篇幅，再决定是否介入。",
+        "candidateAction": null,
+        "policyVersion": "skill-v1"
+      }
+    }
+  ]
 }
