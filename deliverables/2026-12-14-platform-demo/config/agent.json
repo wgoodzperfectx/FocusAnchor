@@ -1,0 +1,58 @@
+{
+  "platform": "Huawei Cloud AgentArts",
+  "region": "cn-southwest-2",
+  "agent": {
+    "name": "fa-intervention-policy-demo",
+    "id": "6ff97bd0-a171-4673-a409-955329521acb",
+    "updatedAt": "2026-12-14T11:08:13+08:00",
+    "model": {
+      "provider": "deepseek-flash",
+      "model": "deepseek-flash"
+    },
+    "environment": {
+      "name": "fa-intervention-demo-env",
+      "id": "4a67a747-edd7-4449-a52c-e56f6d5dd74",
+      "network": "Public network"
+    },
+    "skills": [
+      "focusanchor-intervention-policy"
+    ],
+    "builtInTools": [],
+    "accessDomain": "defaultgw-g4zdcobwgv.cn-southwest-2.huaweicloud-agentarts.com"
+  },
+  "skill": {
+    "name": "focusanchor-intervention-policy",
+    "id": "c534d22e-8b99-4310-b7ff-4191ceff48df",
+    "importedAt": "2026-12-13T23:34:31+08:00",
+    "status": "Available"
+  },
+  "modelProvider": {
+    "name": "deepseek-flash",
+    "baseUrl": "https://api.deepseek.com",
+    "auth": "API key (Bearer)",
+    "modelService": "deepseek-flash"
+  },
+  "observedRun": {
+    "at": "2026-12-14T11:09:00+08:00",
+    "input": {
+      "contextFeatures": {
+        "timeOfDay": "morning",
+        "quietHours": false,
+        "authorizationValid": true,
+        "frequencyBudgetRemaining": 2,
+        "dataQuality": "unknown",
+        "unconfirmedHistoryCount": 0,
+        "lastObservedAt": null
+      },
+      "taskSummary": "写论文引言"
+    },
+    "output": {
+      "decision": "ASK",
+      "reasonCode": "DATA_QUALITY_UNKNOWN",
+      "oneLineRationale": "当前 dataQuality 为 unknown 且 lastObservedAt 缺失，缺少可介入判断所需的观测数据，先补问再决定是否介入更稳妥。",
+      "candidateAction": null,
+      "policyVersion": "skill-v1"
+    },
+    "contractNote": "reasonCode DATA_QUALITY_UNKNOWN 不在契约固定集合内（契约值为 DATA_UNKNOWN / NEEDS_CLARIFICATION），说明模型未严格遵循 reasonCode 白名单；决策语义正确，枚举一致性待收紧。"
+  }
+}
