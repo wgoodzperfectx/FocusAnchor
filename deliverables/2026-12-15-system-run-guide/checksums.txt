@@ -36,4 +36,3 @@ f8d37e8c01b8290a478dc41d7abb023103e4cdb9b57e4b94f9ff5528b80e2550  raw/run-demo-A
 66d77804351482469e103ba8ad5c5abb332c43ee0c1b8e3e2fcc7740517c7ca4  render/local-A-confirm.html
 048398150019bde360ddcbc36f163a1def4325fd37b20e6c7b4d8faa9c8b0918  render/local-A-propose.html
 cbaa0674aaf23b4a057951eef1e4a9a322df4801d609b2d4c27119df946269e6  render/local-C-rest.html
-01ac395bad181eea613e8cbcecad5d7e5bb285051503954a03339ac5eea08b5f  ~$cusAnchor_系统运行说明_2026-12-15.docx
