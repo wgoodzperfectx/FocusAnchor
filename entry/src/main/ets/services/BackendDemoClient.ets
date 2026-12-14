@@ -46,7 +46,7 @@ export class BackendDemoClient {
       const response = await request.request(`${this.origin}${path}`, {
         method: http.RequestMethod.POST,
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${this.token}` },
-        extraData: JSON.stringify(body), connectTimeout: 5000, readTimeout: 25000
+        extraData: JSON.stringify(body), connectTimeout: 5000, readTimeout: 90000
       });
       if (response.responseCode !== 200 || typeof response.result !== 'string' ||
         response.result.length > 32768) {

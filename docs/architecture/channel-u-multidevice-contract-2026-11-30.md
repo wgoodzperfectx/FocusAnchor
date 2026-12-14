@@ -14,7 +14,7 @@ POST `http://127.0.0.1:8765/v1/planner`；JSON `{mode: "replay"|"live", event: W
 
 200 返回 `{mode, outcome: PlannerOutcome}`。既有 Schema、sourceEventId/correlationId、provider/version、taskId 和计划版本均由手机 Workflow 验证。错误不降级为 Mock。2026-12-01 调整超时以容纳历史约 26 秒调用：Runtime Provider 45 秒、App 连接/读取 5/60 秒、手机 Workflow 65 秒，后端 Workflow 55 秒；无自动重试。修改计划暂不支持 HTTP Planner，安全失败；用户可拒绝后重新提交新任务。恢复已有行动使用同一 taskId；Action 身份仍由手机 Workflow 分配。
 
-Replay 标记 `agentarts-e3-structure-replay`，Fixture 为历史响应结构重构，不是新平台推理或逐字原始 SSE。Live 标记 `agentarts-apikey-runtime`；后端必须带 `--allow-live-once`，在请求发出前消耗额度，即使失败也不重试。Runtime Key 仅从后端环境读取。模式/配对令牌保留在进程内存，重启默认 Mock；切换模式仅在无待确认建议时提供。
+Replay 标记 `agentarts-e3-structure-replay`，Fixture 为历史响应结构重构，不是新平台推理或逐字原始 SSE。Live 标记 `agentarts-apikey-runtime`；后端默认关闭 Live，必须显式给出预算（`--allow-live-once` 等价 1 次，`--live-budget N` 为 1–10 次），在请求受理时消耗额度，即使失败也不重试。2026-12-13 起该预算是可配置的进程级上限；默认值仍为 0。Runtime Key 仅从后端环境读取。模式/配对令牌保留在进程内存，重启默认 Mock；切换模式仅在无待确认建议时提供。
 
 ## 手机／手表既有契约
 

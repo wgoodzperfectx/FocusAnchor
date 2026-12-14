@@ -1,0 +1,19 @@
+Runtime diagnostic: {"event":"fetch_started","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":0}
+Runtime diagnostic: {"event":"http_headers","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":2956,"httpStatus":200}
+Runtime diagnostic: {"event":"first_byte","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":2956}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":2957,"sseEvent":"workflow_started"}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22337,"sseEvent":"other"}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22352,"sseEvent":"other"}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22353,"sseEvent":"other"}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22353,"sseEvent":"other"}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22353,"sseEvent":"workflow_finished"}
+Runtime diagnostic: {"event":"sse_event","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22354,"sseEvent":"end"}
+Runtime diagnostic: {"event":"body_complete","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22367}
+Runtime diagnostic: {"event":"terminal_validated","requestId":"318f1a6c-73d4-4925-a84c-06ee5cea4daa","elapsedMs":22368}
+CHANNEL_U_PROCESS_FAILED
+At D:\70_Competition\FocusAnchor\Huang-A\pig-master\scripts\start-channel-u-protected.ps1:20 char:30
++   if ($LASTEXITCODE -ne 0) { throw 'CHANNEL_U_PROCESS_FAILED' }
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (CHANNEL_U_PROCESS_FAILED:String) [], RuntimeException
+    + FullyQualifiedErrorId : CHANNEL_U_PROCESS_FAILED
+ 

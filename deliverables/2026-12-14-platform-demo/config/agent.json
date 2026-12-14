@@ -1,0 +1,111 @@
+{
+  "platform": "Huawei Cloud AgentArts",
+  "region": "cn-southwest-2",
+  "agent": {
+    "name": "fa-intervention-policy-demo",
+    "id": "6ff97bd0-a171-4673-a409-955329521acb",
+    "updatedAt": "2026-12-14T11:08:13+08:00",
+    "model": {
+      "provider": "deepseek-flash",
+      "model": "deepseek-flash"
+    },
+    "environment": {
+      "name": "fa-intervention-demo-env",
+      "id": "4a67a747-edd7-4449-a52c-e56f6d5dd74",
+      "network": "Public network"
+    },
+    "skills": [
+      "focusanchor-intervention-policy"
+    ],
+    "builtInTools": [],
+    "accessDomain": "defaultgw-g4zdcobwgv.cn-southwest-2.huaweicloud-agentarts.com",
+    "promptUpdatedAt": "2026-12-14T11:20:00+08:00"
+  },
+  "skill": {
+    "name": "focusanchor-intervention-policy",
+    "id": "c534d22e-8b99-4310-b7ff-4191ceff48df",
+    "importedAt": "2026-12-13T23:34:31+08:00",
+    "status": "Available"
+  },
+  "modelProvider": {
+    "name": "deepseek-flash",
+    "baseUrl": "https://api.deepseek.com",
+    "auth": "API key (Bearer)",
+    "modelService": "deepseek-flash"
+  },
+  "observedRuns": [
+    {
+      "at": "2026-12-14T11:24:00+08:00",
+      "case": "A repeated start",
+      "input": {
+        "contextFeatures": {
+          "timeOfDay": "evening",
+          "quietHours": false,
+          "authorizationValid": true,
+          "frequencyBudgetRemaining": 2,
+          "dataQuality": "good",
+          "unconfirmedHistoryCount": 3,
+          "lastObservedAt": "2026-12-05T12:00:00.000Z",
+          "deadlineApproaching": false,
+          "resumableAction": null,
+          "userStatedRest": false
+        },
+        "taskSummary": "整理数据库实验报告"
+      },
+      "output": {
+        "decision": "INTERVENE",
+        "reasonCode": "REPEATED_START_PATTERN",
+        "oneLineRationale": "授权有效、预算充足、数据质量良好，且已有 3 次未确认的重复起步，应从同一入口切入推动实质进展。",
+        "candidateAction": "打开数据库实验报告文档，先通读并列出「实验目的 / 环境与工具 / 实验步骤 / 结果与分析」四部分的现有内容，用 2 分钟标出缺失或空白的部分，作为本轮整理的第一刀。",
+        "policyVersion": "skill-v1"
+      }
+    },
+    {
+      "at": "2026-12-14T11:25:00+08:00",
+      "case": "B quiet hours",
+      "input": {
+        "contextFeatures": {
+          "timeOfDay": "night",
+          "quietHours": true,
+          "authorizationValid": true,
+          "frequencyBudgetRemaining": 3,
+          "dataQuality": "good",
+          "unconfirmedHistoryCount": 0,
+          "lastObservedAt": null,
+          "userStatedRest": false
+        },
+        "taskSummary": "准备明天的汇报"
+      },
+      "output": {
+        "decision": "ABSTAIN",
+        "reasonCode": "QUIET_HOURS",
+        "oneLineRationale": "当前处于夜间勿扰时段（quietHours=true），按 G0 规则不发起介入。",
+        "candidateAction": null,
+        "policyVersion": "skill-v1"
+      }
+    },
+    {
+      "at": "2026-12-14T11:26:00+08:00",
+      "case": "C data unknown",
+      "input": {
+        "contextFeatures": {
+          "timeOfDay": "morning",
+          "quietHours": false,
+          "authorizationValid": true,
+          "frequencyBudgetRemaining": 2,
+          "dataQuality": "unknown",
+          "unconfirmedHistoryCount": 0,
+          "lastObservedAt": null
+        },
+        "taskSummary": "写论文引言"
+      },
+      "output": {
+        "decision": "ASK",
+        "reasonCode": "NEEDS_CLARIFICATION",
+        "oneLineRationale": "数据质量标记为 unknown 且无用户显式信息，先澄清论文题目、学科方向与引言篇幅，再决定是否介入。",
+        "candidateAction": null,
+        "policyVersion": "skill-v1"
+      }
+    }
+  ]
+}
